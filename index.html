@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<!--
+  © 2026 CLICK Digital Agency. All rights reserved.
+  Concept website: design, code and the text written by CLICK may not be copied, modified or reused
+  without written permission from CLICK. Business names, logos, photos and prices belong to their owners.
+-->
+<html lang="ar" dir="rtl" data-default-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="copyright" content="© 2026 CLICK Digital Agency. All rights reserved.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">ديفاين كير | صالون وسبا للسيدات في الدوحة</title>
+  <meta name="description" content="مكياج وشعر وبشرة وأظافر وحمام مغربي في السد بالدوحة، أو في منزلكِ. اختاري خدماتكِ واعرفي السعر واحجزي موعدكِ." data-i18n-attr="content:meta.description">
+  <!-- Concept preview: kept out of Google until the client approves. At launch: "index, follow" and remove the concept notice. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F2DFDB">
+  <link rel="canonical" href="https://od-hub225.github.io/define-care-doha/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ديفاين كير | صالون وسبا للسيدات في الدوحة" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="مكياج وشعر وبشرة وأظافر وحمام مغربي في السد بالدوحة، أو في منزلكِ. اختاري خدماتكِ واعرفي السعر واحجزي موعدكِ." data-i18n-attr="content:meta.description">
+  <meta property="og:image" content="https://od-hub225.github.io/define-care-doha/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Nunito+Sans:wght@400;600;700&family=Markazi+Text:wght@500;600&family=Readex+Pro:wght@400;500;600&display=swap">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","url":"https://od-hub225.github.io/define-care-doha/","image":"https://od-hub225.github.io/define-care-doha/assets/img/og.jpg","@type":"BeautySalon","name":"Define Care Beauty & Spa","telephone":"+97455825602","address":{"@type":"PostalAddress","streetAddress":"Al Sadd, next to the Canadian Complex","addressLocality":"Doha","addressCountry":"QA"},"geo":{"@type":"GeoCoordinates","latitude":25.2758285,"longitude":51.491146},"sameAs":["https://www.instagram.com/definecare/"]}
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- BASE (keep) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }   /* without this, display rules beat the hidden attribute (the concept notice's dismiss silently failed) */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+    body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, svg, video { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Arabic needs room: taller lines, no tracking, no fake italics, no uppercase tricks. */
+    :lang(ar) { letter-spacing: 0 !important; font-style: normal; }
+    :lang(ar) body { line-height: 1.75; }
+    :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.3; }
+
+    /* Use logical properties everywhere (margin-inline-start, padding-inline, inset-inline-end, text-align: start)
+       so the layout mirrors itself in RTL. Flip arrows that point "forward": */
+    [dir="rtl"] .icon-forward { transform: scaleX(-1); }
+
+    /* Motion: use these curves, never ease-in or "transition: all". Put hover movement inside
+       @media (hover: hover) and (pointer: fine). Durations: references/design-skills.md. */
+    :root { --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1); }
+    /* Press feedback. A design rule that sets its own transition on a button must include "scale 160ms var(--ease-out)". */
+    @media (prefers-reduced-motion: no-preference) {
+      button, .btn, [data-book] { transition: scale 160ms var(--ease-out); }
+      button:not(:disabled):active, .btn:active, [data-book]:active { scale: .97; }
+    }
+
+    /* Safe reveal: content is visible unless JS is running AND the user allows motion.
+       Never put .reveal on anything in the first screen (hero headline, hero CTA, header). */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
+      .reveal { transition: opacity .7s ease, transform .7s var(--ease-out); }
+    }
+
+    /* Concept notice (keep, restyle to match the site; it must stay readable and must not cover the phone bar) */
+    .concept-note { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline-start: 16px; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100vw - 110px); padding: 8px 10px 8px 14px; border-radius: 999px; font: 500 12px/1.4 system-ui, sans-serif;
+      background: rgba(20,20,20,.86); color: #fff; backdrop-filter: blur(6px); }
+    .concept-note a { color: inherit; text-underline-offset: 2px; }
+    .concept-note button { border: 0; background: transparent; color: inherit; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+    /* Booking: treatment, clinic, day and time, details; finished on the site */
+    .bk { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; }
+    .bk-scrim { position: absolute; inset: 0; background: var(--scrim); }
+    .bk-panel { position: relative; width: 100%; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.2); }
+    @media (min-width: 760px) { .bk { place-items: center; } .bk-panel { width: min(640px, 92vw); max-height: 88vh; border-radius: var(--r-lg); } }
+    .bk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 6px; }
+    .bk-head h2 { font-size: 30px; line-height: 1.15; }
+    html[lang="ar"] .bk-head h2 { font-size: 23px; line-height: 1.5; }
+    .bk-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; cursor: pointer; flex: none; }
+    .bk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 20px 10px; }
+    .bk-step { width: 100%; min-height: 44px; padding: 8px 0 0; border: 0; border-block-start: 3px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; line-height: 1.3; text-align: start; cursor: pointer; }
+    .bk-step.is-done { border-color: var(--soft); color: var(--ink); }
+    .bk-step[aria-current="step"] { border-color: var(--act); color: var(--ink); font-weight: 600; }
+    .bk-step:disabled { cursor: default; }
+    .bk-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; display: grid; gap: 20px; align-content: start; }
+    .bk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+    .bk-q { font-size: 19px; font-weight: 600; line-height: 1.4; }
+    .bk-q:focus { outline: none; }
+    .bk-gh { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .bk-group { display: grid; gap: 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; display: inline-flex; }
+    .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .opt > span { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); font-size: 15px; line-height: 1.3; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .opt input:hover + span { border-color: var(--act); }
+    .opt input:checked + span { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .opt input[type="checkbox"]:checked + span::before { content: "✓"; font-weight: 700; }
+    .bk-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+    .bk-add { min-height: 44px; padding: 0; border: 0; background: none; color: var(--act); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .opts.col { display: grid; gap: 10px; }
+    .opt-card { display: block; }
+    .opt-card > span { display: grid; gap: 2px; width: 100%; padding: 14px 18px; border-radius: var(--r-sm); }
+    .opt-card small { font-size: 14px; opacity: .85; }
+    .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 520px) { .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+    .day { display: block; }
+    .day > span { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 72px; padding: 6px 2px; border-radius: var(--r-sm); text-align: center; line-height: 1.25; }
+    .day b { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .day small { font-size: 12.5px; }
+    .bk-field { display: grid; gap: 8px; }
+    .bk-field label:not(.bk-q) { font-size: 15px; font-weight: 600; }
+    .bk-field input, .bk-field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-size: 16px; line-height: 1.5; }
+    .bk-field textarea { resize: vertical; min-height: 84px; }
+    .bk-field input:focus, .bk-field textarea:focus { outline: 2px solid var(--act); outline-offset: 1px; border-color: var(--act); }
+    .bk-sum { display: grid; gap: 6px; }
+    .bk-sum dl { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding-inline: 16px; }
+    .bk-sum dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding-block: 8px; border-block-end: 1px solid var(--line); }
+    .bk-sum dl > div:last-child { border-block-end: 0; }
+    .bk-sum dt { font-size: 13.5px; color: var(--muted); }
+    .bk-sum dd { margin: 0; font-weight: 600; line-height: 1.45; grid-column: 1; }
+    .bk-edit { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--act); font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .bk-done { display: grid; gap: 10px; padding-block: 12px; }
+    .bk-err { margin: 0; padding-inline: 20px; color: var(--error); font-size: 15px; font-weight: 500; }
+    .bk-err:empty { display: none; }
+    .bk-foot { display: flex; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); }
+    .bk-foot .btn { flex: 1; }
+    .bk-foot [data-bk-back], .bk-foot [data-bk-done] { flex: 0 1 auto; }
+    ::selection { background: var(--act); color: var(--on-act); } .price, .day b, .opt { font-variant-numeric: tabular-nums; } .txt, .bk-chosen > span, .answer { min-width: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .opt > span { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, scale 160ms var(--ease-out); } .opt:active > span { scale: .97; }
+      .bk-panel { transition: translate 380ms var(--ease-drawer); } .bk-scrim, .menu { transition: opacity 240ms var(--ease-out); } .answer > * { transition: opacity 220ms var(--ease-out), translate 220ms var(--ease-out); }
+      @starting-style { .bk-panel { translate: 0 60px; } .bk-scrim, .menu { opacity: 0; } .answer > * { opacity: 0; translate: 0 8px; } }
+    }
+    .bk-head h2 { font-size: 26px; } html[lang="ar"] .bk-head h2 { font-size: 21px; }
+    .cal { display: grid; gap: 8px; } .cal-top { display: flex; align-items: center; justify-content: space-between; } .cal-top button:disabled { opacity: .35; cursor: default; }
+    .cal-wk, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; } .cal-wk small { font-size: 12px; color: var(--muted); }
+    .cell { display: block; } .cell > span { width: 100%; justify-content: center; padding: 0; border-radius: var(--r-sm); } .cell b { font-weight: 500; } .cell input:disabled { cursor: default; } .cell input:disabled + span { border-color: transparent !important; background: none; color: var(--muted); opacity: .5; }
+    .bk-ref { font-weight: 700; } .bk-acts { display: flex; flex-wrap: wrap; gap: 4px 22px; } .bk-line { display: block; } .bk-line small { font-weight: 400; color: var(--muted); font-size: 14px; } .bk-total { margin-block-start: 6px; } .bk-card { display: grid; gap: 6px; } .bk-card + .bk-card { margin-block-start: 18px; } .bk-demo { padding: 12px 16px; border-radius: var(--r-sm); background: var(--tint); } .opt small { font-size: 14px; } [aria-invalid] { border-color: var(--error) !important; }
+    .hint { color: var(--muted); font-size: 15px; line-height: 1.7; } #bk-phone { direction: ltr; } html[dir="rtl"] #bk-phone { text-align: right; }
+    h1, h2, h3, p, ol, ul, dl, blockquote, figure { margin: 0; padding: 0; } ol, ul { list-style: none; }
+    /* ---------- DESIGN: the salon's own logo, a face drawn in one line over rose and sand shapes. Photos take those shapes, and the line draws itself ---------- */
+    :root { --paper: #F2DFDB; --card: #FBF2EF; --ink: #3A1D26; --muted: #6F4B53; --line: #DDBFBB; --act: #8A2846; --act-d: #6E1D37; --on-act: #FFF4F1; --soft: #A87F83; --tint: #EACFCB; --error: #A11D1D; --note: #3A1D26; --lk: #8A2846; --rose: #D9A5A1; --sand: #DCC7AE;
+      --scrim: rgba(58,29,38,.55); --r-sm: 12px; --r-lg: 22px; --r-pill: 999px; --gut: 20px; --gap: 100px; --disp: 'Forum', serif; --text: 'Nunito Sans', sans-serif; --text-en: 'Nunito Sans', sans-serif; --disp-ar: 'Markazi Text', serif; --text-ar: 'Readex Pro', sans-serif; }
+    html[lang="ar"] { --dw: 600; }
+    html[lang="ar"] { --disp: var(--disp-ar); --text: var(--text-ar); } html[lang="ar"] [lang="en"] { font-family: var(--text-en); }
+    body { font-family: var(--text); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--paper); } html[lang="ar"] body { font-size: 16.5px; line-height: 1.85; }
+    h1, h2, h3 { font-family: var(--disp); font-weight: var(--dw, 400); }
+    .bk-head h2, html[lang="ar"] .bk-head h2 { font-size: 24px; }
+    .wrap { width: min(1200px, 100% - 2 * var(--gut)); margin-inline: auto; } .sec { padding-block-start: var(--gap); }
+    .lead { color: var(--muted); max-width: 58ch; margin-block-start: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 28px; border-radius: var(--r-pill); border: 1px solid transparent; font-weight: 700; font-size: 16px; line-height: 1.35; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-out); }
+    .btn-primary { background: var(--act); color: var(--on-act); } .btn-ghost { background: transparent; border-color: var(--soft); color: inherit; }
+    .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--lk, var(--act)); font-weight: 700; text-underline-offset: 6px; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
+    @media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--act-d); } .btn-ghost:hover { border-color: currentColor; } .link:hover { text-decoration-thickness: 2px; } }
+    .site-header { position: sticky; top: 0; z-index: 40; background: var(--paper); }
+    .bar { display: flex; align-items: center; gap: 14px; min-height: 68px; }
+    .logo { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+    .bar nav { display: none; gap: 30px; margin-inline-start: 30px; } .bar nav a, .lang { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15.5px; font-weight: 600; }
+    .tools { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; } .tools .btn { display: none; min-height: 44px; padding: 6px 22px; font-size: 15px; } .tools .link { font-size: 15px; }
+    .lang { border: 0; background: none; padding: 0 6px; min-width: 44px; justify-content: center; cursor: pointer; }
+    .burger { width: 46px; height: 46px; border-radius: var(--r-sm); border: 1px solid var(--soft); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+    .menu { position: fixed; inset: 0; z-index: 80; background: var(--paper); padding: 11px var(--gut) 32px; display: flex; flex-direction: column; gap: 4px; }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; margin-block-end: 28px; } .menu > a { font-family: var(--disp); font-weight: var(--dw, 400); font-size: 28px; min-height: 64px; display: flex; align-items: center; text-decoration: none; } .menu > .btn { margin-block-start: 22px; } .menu > .link { font-size: 17px; }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; margin-block-start: 22px; }
+    .ask { display: grid; gap: 22px; } .rows a, .rows p { display: grid; gap: 0 20px; padding-block: 14px; border-block-end: 1px solid var(--line); text-decoration: none; } .rows span { color: var(--muted); font-size: 14.5px; } .rows b { font-weight: 700; } .rows a b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .foot { margin-block-start: var(--gap); padding-block: 26px 150px; border-block-start: 1px solid var(--line); } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; } .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot small { color: var(--muted); font-size: 14px; }
+    .phonebar { position: fixed; z-index: 50; inset-inline: 0; inset-block-end: 0; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-block-start: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-drawer), visibility 300ms; }
+    .phonebar.on { transform: none; visibility: visible; } .phonebar .btn { width: 100%; }
+    .bk { color: var(--ink); } .bk-field input, .bk-field textarea { color: var(--ink); }
+    .concept-note { font-family: var(--text); max-width: calc(100vw - 32px); background: var(--note, #1d1a17); backdrop-filter: none; border-radius: var(--r-sm); } .bar-on .concept-note { inset-block-end: 90px; } .concept-note button { width: 32px; height: 32px; }
+    @media (min-width: 900px) { .bar { min-height: 84px; } .bar nav { display: flex; } .tools .btn { display: inline-flex; } .burger, .phonebar { display: none; } .ask { grid-template-columns: 1fr 1.2fr; gap: 80px; } .rows a, .rows p { grid-template-columns: 170px 1fr; } .foot { padding-block-end: 90px; } }
+
+    #main { overflow-x: clip; }
+    h1 { font-size: clamp(2.5rem, 3.6vw + 1.2rem, 4.6rem); line-height: 1.08; } html[lang="ar"] h1 { font-size: clamp(2.9rem, 4.2vw + 1.2rem, 5.2rem); line-height: 1.25; } h2 { font-size: clamp(2rem, 1.8vw + 1.2rem, 3rem); line-height: 1.15; } html[lang="ar"] h2 { font-size: clamp(2.3rem, 2vw + 1.3rem, 3.4rem); line-height: 1.35; } html[lang="ar"] h3 { font-size: 25px; line-height: 1.4; }
+    .logo { gap: 12px; } .logo img { width: 50px; height: 50px; border-radius: 50%; } .logo span { font: 400 23px/1 'Forum', serif !important; }
+    .hero .wrap { display: grid; gap: 10px; padding-block: 10px 0; } .hero-copy > p { max-width: 44ch; margin-block-start: 10px; color: var(--muted); }
+    .art { position: relative; height: 470px; margin-block-start: 14px; } .blob { position: absolute; border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%; } .b1 { background: var(--rose); inset: 0 34% 34% -6%; } .b2 { background: var(--sand); inset: 30% -8% -2% 36%; border-radius: 44% 56% 42% 58% / 56% 44% 56% 44%; } .blob-pic { position: absolute; inset: 5% 13% 5% 13%; margin: 0; overflow: hidden; border-radius: 52% 48% 46% 54% / 44% 48% 52% 56%; } .blob-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+    .face { position: absolute; width: 178px; inset-inline-end: -8px; inset-block-end: -14px; color: var(--ink); } .face path { stroke-dasharray: 1; }
+    .looks { display: grid; gap: 22px; } .look-t { display: grid; justify-items: start; gap: 6px; } .look-b { display: flex; flex-wrap: wrap; gap: 0 24px; margin-block-start: 10px; } .look-b button { position: relative; min-height: 54px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 26px/1.4 var(--disp); color: var(--muted); } html[lang="ar"] .look-b button { font-size: 29px; font-weight: 600; } .look-b svg { position: absolute; inset-inline: 0; inset-block-end: 2px; width: 100%; height: 12px; overflow: visible; color: var(--act); } .look-b path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 600ms var(--ease-in-out), opacity 120ms ease; } .look-b [aria-pressed="true"] { color: var(--ink); } .look-b [aria-pressed="true"] path { stroke-dashoffset: 0; opacity: 1; } .look-s { min-height: 58px; max-width: 44ch; } 
+    .look-pic { position: relative; aspect-ratio: 1.12; overflow: hidden; border-radius: 46% 54% 50% 50% / 54% 46% 54% 46%; } .look-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .where { position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 520px; margin-block: 22px 26px; padding: 5px; border-radius: 999px; background: var(--tint); } .where::before { content: ""; position: absolute; inset-block: 5px; inset-inline-start: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--act); transition: transform 460ms var(--ease-in-out); } .where[data-at="home"]::before { transform: translateX(100%); } html[dir="rtl"] .where[data-at="home"]::before { transform: translateX(-100%); } .where button { position: relative; min-height: 58px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; font-size: 16.5px; transition: color 300ms ease; } .where [aria-pressed="true"] { color: var(--on-act); border-radius: 999px; background: var(--act); transition: color 300ms ease, background-color 0s 460ms; } .where svg { width: 26px; height: 26px; flex: none; } .where path { stroke-dasharray: 1; } 
+    .visit { display: grid; gap: 28px; } .groups { display: grid; gap: 34px; } .group h3 { font-size: 24px; padding-block-end: 6px; } .pick { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; width: 100%; min-height: 58px; padding: 10px 0; border: 0; border-block-end: 1px solid var(--line); background: none; cursor: pointer; text-align: start; } .pick b { display: block; font-weight: 600; line-height: 1.5; } .pick small { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.5; } .pick .price { font-weight: 700; font-size: 15.5px; white-space: nowrap; overflow: hidden; } .price i { display: inline-block; font-style: normal; }
+    .mark { width: 24px; height: 24px; border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%; border: 1.6px solid var(--soft); display: grid; place-items: center; transition: background-color 200ms ease, border-color 200ms ease; } .mark::after { content: ""; width: 11px; height: 6px; border: solid var(--on-act); border-width: 0 0 2.2px 2.2px; transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform 300ms var(--ease-out); } [aria-pressed="true"] > .mark { background: var(--act); border-color: var(--act); } [aria-pressed="true"] > .mark::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+    .five { padding: 22px 18px; border-radius: var(--r-lg); background: var(--card); } .five-h { display: grid; grid-template-columns: 1fr 128px; gap: 14px; align-items: center; } .five-h p { color: var(--muted); font-size: 15.5px; } .five-h b.n { display: block; margin-block-start: 6px; color: var(--act); } .flower { width: 128px; height: 128px; overflow: visible; } .flower .pt { fill: #E9B6BD; stroke: #8A2846; stroke-width: 1; transform: scale(.16); opacity: .35; transition: transform 700ms var(--ease-out), opacity 300ms ease; } .flower .pt.on { transform: scale(1); opacity: 1; } .flower .core { fill: #C98A3B; }
+    .five details { border-block-start: 1px solid var(--line); } .five details:first-of-type { margin-block-start: 14px; } .five summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; list-style: none; } .five summary::-webkit-details-marker { display: none; } .five summary::after { content: "+"; font-size: 24px; font-weight: 400; transition: rotate 300ms var(--ease-out); } .five [open] summary::after { rotate: 45deg; } .chips { display: flex; flex-wrap: wrap; gap: 8px; padding-block-end: 16px; } .chip { min-height: 46px; padding: 8px 16px; border: 1px solid var(--soft); border-radius: 999px; background: none; cursor: pointer; font-size: 15px; line-height: 1.35; text-align: start; transition: background-color 180ms ease, color 180ms ease, scale 160ms var(--ease-out); } .chip[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--on-act); } .chip:disabled { opacity: .45; cursor: default; }
+    .slip { align-self: start; } .slip-in { padding: 24px 22px; border-radius: var(--r-lg); background: var(--ink); color: #FBEFEB; } .slip .lead, .slip .hint { color: #E3C9C6; } .slip ul { display: grid; gap: 10px; margin-block: 12px 16px; } .slip li { display: flex; justify-content: space-between; gap: 16px; font-size: 15.5px; line-height: 1.5; } .slip li span:last-child { white-space: nowrap; } .slip li small { display: block; color: #E3C9C6; font-size: 14px; } .sum { display: flex; justify-content: space-between; align-items: baseline; padding-block: 12px 16px; border-block-start: 1px solid #6B4550; } .sum b { font: 400 30px/1.2 var(--disp); } html[lang="ar"] .sum b { font-weight: 600; } .slip .btn { width: 100%; background: #F6D9D6; color: var(--ink); margin-block-end: 14px; } .slip :focus-visible { outline-color: #F6D9D6; }
+    .film { overflow: clip; } .film-r { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 24px var(--gut) 12px; } .film-r::-webkit-scrollbar { display: none; } .film-r figure { flex: 0 0 auto; width: 66vw; max-width: 330px; height: 380px; overflow: hidden; scroll-snap-align: center; border-radius: 54% 46% 48% 52% / 44% 50% 50% 56%; } .film-r figure:nth-child(even) { border-radius: 44% 56% 54% 46% / 52% 44% 56% 48%; margin-block-start: 34px; } .film-r img { width: 100%; height: 100%; object-fit: cover; }
+    @media (hover: hover) and (pointer: fine) { .pick:hover .mark, .chip:not(:disabled):hover { border-color: var(--act); } .look-b button:hover { color: var(--ink); } .film-r img { transition: scale 900ms var(--ease-out); } .film-r figure:hover img { scale: 1.07; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .b1, .b2, .blob-pic, .look-pic { animation: breathe 13s ease-in-out infinite alternate; } .b2 { animation-duration: 17s; animation-direction: alternate-reverse; } .b1 { animation-name: drift; } @keyframes breathe { 50% { border-radius: 44% 56% 58% 42% / 56% 44% 50% 50%; } to { border-radius: 60% 40% 44% 56% / 42% 56% 44% 58%; } } @keyframes drift { to { border-radius: 42% 58% 46% 54% / 58% 42% 58% 42%; transform: translate(14px, 18px) rotate(14deg); } }
+      .blob-pic img { animation: settle 1700ms var(--ease-out) both; } @keyframes settle { from { transform: scale(1.28); } }
+      .face path { animation: draw 1500ms var(--ease-in-out) both; } .face path:nth-child(1) { animation-duration: 2100ms; } .face path:nth-child(2) { animation-delay: 900ms; } .face path:nth-child(3) { animation-delay: 1200ms; } .face path:nth-child(4) { animation-delay: 1700ms; animation-duration: 700ms; } .face path:nth-child(5) { animation-delay: 1500ms; } .face path:nth-child(6) { animation-delay: 2100ms; } @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } to { stroke-dashoffset: 0; } }
+      .look-pic .in { animation: bloom 900ms var(--ease-out); } @keyframes bloom { from { clip-path: circle(0% at var(--x, 50%) 100%); transform: scale(1.18); } to { clip-path: circle(150% at var(--x, 50%) 100%); } }
+      .where [aria-pressed="true"] path { animation: draw 900ms var(--ease-in-out) both; } .flip .price i { animation: flip 460ms var(--ease-out) var(--l, 0ms) both; } @keyframes flip { from { transform: translateY(110%); opacity: 0; } } .flip .pick, .flip .five { animation: rowin 460ms var(--ease-out) var(--l, 0ms) both; } @keyframes rowin { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 26px)); } } html[dir="rtl"] { --dir: -1; }
+      .slip li.new { animation: rowin 420ms var(--ease-out); } .chips { animation: up 360ms var(--ease-out); } @keyframes up { from { opacity: 0; transform: translateY(-8px); } }
+      @supports (animation-timeline: view()) { .film-r figure { animation: sway linear both; animation-timeline: view(block); animation-range: entry 0% cover 60%; } .film-r figure:nth-child(even) { animation-name: sway2; } @keyframes sway { from { transform: translateY(90px) rotate(-5deg); } } @keyframes sway2 { from { transform: translateY(170px) rotate(6deg); } } }
+    }
+    @media (min-width: 900px) {
+      :root { --gut: 40px; --gap: 140px; } .hero .wrap { grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; padding-block: 12px 20px; } .art { height: min(620px, 72vh); margin: 0; } .face { width: 260px; inset-inline-end: -20px; } .blob-pic { inset: 3% 15% 3% 11%; }
+      .looks { grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: center; } .look-pic { order: -1; } .look-b { gap: 0 34px; } .look-b button, html[lang="ar"] .look-b button { font-size: 34px; min-height: 64px; }
+      .visit { grid-template-columns: 1.55fr 1fr; gap: 64px; } .slip { position: sticky; top: 104px; } .five { padding: 30px; } .five-h { grid-template-columns: 1fr 170px; } .flower { width: 170px; height: 170px; } .film-r figure { width: 320px; max-width: none; height: 430px; } .film-r { padding-inline: max(40px, calc((100vw - 1200px) / 2)); }
+    }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#main" data-i18n="a11y.skip">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#main"><img src="assets/img/logo.jpg" width="158" height="158" alt=""><span lang="en">Define Care</span></a>
+      <nav data-i18n-attr="aria-label:a11y.nav" aria-label="أقسام الصفحة"><a href="#looks" data-i18n="nav.looks"></a><a href="#visit" data-i18n="nav.visit"></a><a href="#find" data-i18n="nav.find"></a></nav>
+      <div class="tools">
+        <button type="button" class="link" data-mybk hidden data-i18n="mine.open"></button>
+        <button type="button" class="lang" data-lang-toggle>English</button>
+        <button type="button" class="btn btn-primary" data-book data-i18n="cta.book"></button>
+        <button type="button" class="burger" data-menu-open aria-controls="menu" aria-expanded="false" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة" hidden>
+    <div class="menu-top"><a class="logo" href="#main"><img src="assets/img/logo.jpg" width="158" height="158" alt=""><span lang="en">Define Care</span></a><button type="button" class="burger" data-menu-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a href="#looks" data-i18n="nav.looks"></a><a href="#visit" data-i18n="nav.visit"></a><a href="#find" data-i18n="nav.find"></a>
+    <button type="button" class="btn btn-primary" data-book data-i18n="cta.book"></button>
+  </div>
+  <main id="main">
+<section class="hero"><div class="wrap">
+      <div class="hero-copy"><h1 data-i18n="hero.h"></h1><p data-i18n="hero.p"></p>
+        <div class="cta"><button type="button" class="btn btn-primary" data-book data-i18n="cta.book"></button><a class="link" href="#visit" data-i18n="hero.go"></a></div></div>
+      <div class="art">
+        <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+        <figure class="blob-pic"><img src="assets/img/lily.jpg" width="640" height="810" fetchpriority="high" data-i18n-attr="alt:i.lily" alt=""></figure>
+        <svg class="face" viewBox="0 0 210 262" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M92 34C52 38 30 78 36 122c6 52 36 98 74 116 26 10 52-6 66-40"/><path pathLength="1" d="M52 78c20-20 48-20 70-4"/><path pathLength="1" d="M58 106c18 16 46 16 62-2"/><path pathLength="1" d="M66 112l-7 11M78 117l-4 13M91 118v14M104 115l5 13M114 109l8 11"/><path pathLength="1" d="M140 66c4 34 16 56 22 76 3 11-8 17-19 14"/><path pathLength="1" d="M104 188c12-11 24-11 31-5 7-6 18-5 29 3-11 18-42 21-60 2zM104 188c20 3 42 3 60-2"/></svg>
+      </div>
+    </div></section>
+    <section class="sec" id="looks"><div class="wrap looks">
+      <div class="look-t"><h2 class="reveal" data-i18n="looks.h"></h2><p class="lead" data-i18n="looks.p"></p>
+        <div class="look-b" id="lookb" role="group" data-i18n-attr="aria-label:looks.h" aria-label="الإطلالات"></div>
+        <p class="look-s" id="looks-t" aria-live="polite"></p><button type="button" class="btn btn-primary" id="lookadd"></button></div>
+      <div class="look-pic" id="lookpic"></div>
+    </div></section>
+    <section class="sec" id="visit"><div class="wrap">
+      <h2 class="reveal" data-i18n="visit.h"></h2><p class="lead" data-i18n="visit.p"></p>
+      <div class="where" id="where" role="group" data-i18n-attr="aria-label:where.l" aria-label="مكان الخدمة"></div>
+      <div class="visit"><div class="groups" id="groups"></div><aside class="slip" id="slip" aria-live="polite"></aside></div>
+    </div></section>
+    <section class="sec film" aria-labelledby="film-h"><div class="wrap"><h2 class="reveal" id="film-h" data-i18n="film.h"></h2></div>
+      <div class="film-r">
+        <figure><img src="assets/img/leaves.jpg" width="640" height="1040" loading="lazy" data-i18n-attr="alt:i.leaves" alt=""></figure>
+        <figure><img src="assets/img/wine.jpg" width="760" height="760" loading="lazy" data-i18n-attr="alt:i.wine" alt=""></figure>
+        <figure><img src="assets/img/bob.jpg" width="640" height="900" loading="lazy" data-i18n-attr="alt:i.bob" alt=""></figure>
+        <figure><img src="assets/img/gems.jpg" width="640" height="900" loading="lazy" data-i18n-attr="alt:i.gems" alt=""></figure>
+        <figure><img src="assets/img/nails.jpg" width="540" height="550" loading="lazy" data-i18n-attr="alt:i.nails" alt=""></figure>
+        <figure><img src="assets/img/bride.jpg" width="760" height="832" loading="lazy" data-i18n-attr="alt:i.bride" alt=""></figure>
+      </div>
+      <div class="wrap"><a class="link" href="https://www.instagram.com/definecare/" target="_blank" rel="noopener" data-i18n="film.ig"></a></div>
+    </section>
+    <section class="sec" id="find"><div class="wrap ask">
+      <div><h2 class="reveal" data-i18n="find.h"></h2><p class="lead" data-i18n="find.p"></p></div>
+      <div class="rows">
+        <a href="https://www.google.com/maps/search/?api=1&query=25.2758285%2C51.491146" target="_blank" rel="noopener"><span data-i18n="find.map"></span><b data-i18n="find.open"></b></a>
+        <a href="tel:+97444326095"><span data-i18n="find.tel"></span><b><bdi dir="ltr">4432 6095</bdi></b></a>
+        <a href="tel:+97455825602"><span data-i18n="find.mob"></span><b><bdi dir="ltr">5582 5602</bdi></b></a>
+        <a href="tel:+97433224112"><span data-i18n="find.mob2"></span><b><bdi dir="ltr">3322 4112</bdi></b></a>
+      </div>
+    </div></section>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="https://www.instagram.com/definecare/" target="_blank" rel="noopener" lang="en">Instagram</a><small>© <span data-year></span> <span lang="en">CLICK Digital Agency</span> · <span data-i18n="foot.rights"></span></small></div></footer>
+  <div class="phonebar" data-phonebar><button type="button" class="btn btn-primary" data-book id="barbtn"></button></div>
+
+  <div class="concept-note" data-concept-banner role="note"><span data-i18n="concept.note">نموذج تجريبي للمراجعة · ليس الموقع الرسمي</span><a href="https://od-hub225.github.io/click/" target="_blank" rel="noopener" data-i18n="concept.by">تصميم CLICK</a><button type="button" data-concept-dismiss data-i18n-attr="aria-label:concept.dismiss" aria-label="إخفاء">✕</button></div>
+
+  <div class="bk" id="booking" data-booking hidden>
+    <div class="bk-scrim" data-bk-close></div>
+    <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+      <div class="bk-head"><h2 id="bk-title" data-i18n="bk.title"></h2><button type="button" class="bk-x" data-bk-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <ol class="bk-steps" data-i18n-attr="aria-label:bk.steps" aria-label="الخطوات"></ol>
+      <div class="bk-body"></div>
+      <p class="bk-err" id="bk-err" role="alert"></p>
+      <div class="bk-foot">
+        <button type="button" class="btn btn-ghost" data-bk-back data-i18n="bk.back"></button>
+        <button type="button" class="btn btn-primary" data-bk-next data-i18n="bk.next"></button>
+        <button type="button" class="btn btn-primary" data-bk-final data-i18n="bk.send" hidden></button>
+        <button type="button" class="btn btn-primary" data-bk-close data-bk-done data-i18n="bk.finish" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const LG = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
+    const T = (k) => I18N[LG()][k];
+    const both = (ar, en) => (LG() === 'ar' ? ar : en);
+    /* Arabic counted nouns: 1, 2, 3 to 10 (plural), 11 to 99 (accusative singular), whole hundreds (genitive singular) */
+    const count = (n, one, two, few, many, hundred) => { const r = n % 100; return n === 1 ? one : n === 2 ? two : n.toLocaleString('en-US') + ' ' + (r === 0 ? hundred : r <= 2 ? hundred : r <= 10 ? few : many); };
+    /* Words shared by every page state; each site adds its own below */
+    const WORDS = {
+      ar: { 'a11y.skip': 'الانتقال إلى المحتوى', 'a11y.nav': 'أقسام الصفحة', 'a11y.menu': 'القائمة', 'concept.note': 'نموذج تجريبي للمراجعة · ليس الموقع الرسمي', 'concept.by': 'تصميم CLICK', 'concept.dismiss': 'إخفاء', 'foot.rights': 'جميع الحقوق محفوظة',
+        'bk.today': 'اليوم', 'bk.tomorrow': 'غدًا', 'bk.prevM': 'الشهر السابق', 'bk.nextM': 'الشهر التالي', 'bk.qname': 'الاسم', 'bk.edit': 'تعديل', 'bk.next': 'التالي', 'bk.back': 'السابق', 'bk.close': 'إغلاق', 'bk.finish': 'تم', 'bk.cal': 'إضافة إلى التقويم' },
+      en: { 'a11y.skip': 'Skip to content', 'a11y.nav': 'Page sections', 'a11y.menu': 'Menu', 'concept.note': 'Concept preview · not the official site', 'concept.by': 'Designed by CLICK', 'concept.dismiss': 'Dismiss', 'foot.rights': 'All rights reserved',
+        'bk.today': 'Today', 'bk.tomorrow': 'Tomorrow', 'bk.prevM': 'Previous month', 'bk.nextM': 'Next month', 'bk.qname': 'Name', 'bk.edit': 'Change', 'bk.next': 'Next', 'bk.back': 'Back', 'bk.close': 'Close', 'bk.finish': 'Done', 'bk.cal': 'Add to calendar' }
+    };
+    const I18N = {
+      ar: Object.assign({}, WORDS.ar, {
+        'meta.title': 'ديفاين كير | صالون وسبا للسيدات في الدوحة', 'meta.description': 'مكياج وشعر وبشرة وأظافر وحمام مغربي في السد بالدوحة، أو في منزلكِ. اختاري خدماتكِ واعرفي السعر واحجزي موعدكِ.',
+        'nav.looks': 'الإطلالات', 'nav.visit': 'الخدمات والأسعار', 'nav.find': 'العنوان والتواصل', 'cta.book': 'احجزي موعدكِ', 'mine.open': 'حجوزاتي',
+        'hero.h': 'صالونكِ في السد، أو في منزلكِ', 'hero.p': 'مكياج وشعر وبشرة وأظافر وحمام مغربي. تأتين إلينا في الدوحة، أو يأتيكِ فريق ديفاين كير إلى البيت.', 'hero.go': 'الخدمات والأسعار',
+        'looks.h': 'وجه واحد وأربع إطلالات', 'looks.p': 'اختاري الإطلالة الأقرب إلى مناسبتكِ.', 'looks.add': 'أضيفي المكياج والتسريحة إلى زيارتكِ', 'looks.in': 'أُضيفت إلى زيارتكِ ✓',
+        'visit.h': 'رتّبي زيارتكِ', 'visit.p': 'ابدئي بالمكان، ثم اختاري ما تريدين. يتغيّر السعر بحسب مكان الخدمة.', 'where.l': 'مكان الخدمة', 'where.salon': 'في الصالون', 'where.home': 'في منزلكِ',
+        'five.h': 'خمس خدمات في منزلكِ', 'five.p': 'اختاري أي خمس خدمات من القائمة بسعر واحد. مع كل خدمة تتفتّح بتلة.', 'five.bath': 'إضافة الحمام المغربي', 'five.short': 'باقة الخدمات الخمس',
+        'slip.h': 'زيارتكِ', 'slip.none': 'لم تختاري أي خدمة بعد. يظهر المجموع هنا عند الاختيار.', 'slip.total': 'المجموع', 'slip.book': 'احجزي هذه الزيارة', 'slip.hint': 'الأسعار مما نشره الصالون على إنستغرام، ويؤكدها لكِ عند الحجز.', 'ask.price': 'السعر عند الحجز',
+        'film.h': 'من أعمال الصالون', 'film.ig': 'المزيد على إنستغرام',
+        'i.lily': 'مكياج وردي ناعم لامرأة مغمضة العينين تحيط بها أزهار الزنبق', 'i.leaves': 'مكياج فني بأوراق خضراء على الوجه والعنق', 'i.wine': 'مكياج سهرة لامرأة تحمل زنبقة بلون النبيذ', 'i.bob': 'شعر أشقر قصير مصفّف', 'i.gems': 'مكياج مزيّن بأحجار لامعة', 'i.nails': 'أظافر بنقشة الفهد', 'i.bride': 'عروس بمكياج وردي وطرحة مزيّنة باللؤلؤ',
+        'find.h': 'في السد، بجوار المجمع الكندي', 'find.p': 'ديفاين كير صالون وسبا للسيدات في الدوحة. اتصلي بالصالون قبل زيارتكِ للتأكد من أوقات العمل.', 'find.map': 'الخريطة', 'find.open': 'افتحي الموقع في خرائط Google', 'find.tel': 'هاتف الصالون', 'find.mob': 'الجوال', 'find.mob2': 'جوال آخر',
+        'bk.title': 'حجز موعد', 'bk.steps': 'خطوات الحجز', 'bk.s1': 'الخدمات', 'bk.s0': 'المكان', 'bk.s2': 'الموعد', 'bk.s3': 'بياناتكِ', 'bk.q0': 'أين تريدين الخدمة؟', 'bk.q1': 'ما الخدمات التي تريدينها؟', 'bk.multi': 'يمكنكِ اختيار أكثر من خدمة للزيارة نفسها.', 'bk.addr': 'المنطقة والشارع ورقم المنزل', 'bk.addrPh': 'مثلًا: السد، شارع 12، منزل 8', 'bk.qday': 'في أي يوم؟', 'bk.qtime': 'في أي ساعة؟', 'bk.phone': 'رقم الجوال', 'bk.note': 'ملاحظة للصالون (اختياري)', 'bk.notePh': 'مثلًا: طول الشعر، أو نوع المناسبة',
+        'bk.summary': 'ملخص الحجز', 'bk.send': 'تأكيد الحجز', 'bk.demo': 'هذا نموذج تجريبي: يُحفظ الحجز على جهازكِ فقط، ولا يصل إلى الصالون قبل إطلاق الموقع رسميًا.', 'bk.sample': 'المواعيد المعروضة أمثلة، إلى أن يُربط الموقع بجدول الصالون.',
+        'bk.err1': 'اختاري خدمة واحدة على الأقل.', 'bk.err5': 'أغلقي هذه النافذة وأكملي الخدمات الخمس في الصفحة، أو أزيلي الباقة.', 'bk.err0': 'اختاري المكان.', 'bk.errA': 'اكتبي عنوان المنزل.', 'bk.errDay': 'اختاري اليوم والساعة.', 'bk.errTime': 'اختاري الساعة.', 'bk.errName': 'اكتبي اسمكِ.', 'bk.errPhone': 'اكتبي رقم جوال قطريًا صحيحًا من 8 أرقام.',
+        'bk.doneT': 'حُفظ حجزكِ', 'bk.mineT': 'حجوزاتكِ في ديفاين كير', 'bk.keep': 'الإبقاء على الحجز', 'bk.ref': 'رقم الحجز', 'bk.change': 'تغيير الموعد', 'bk.cancel': 'إلغاء الحجز', 'bk.sure': 'اضغطي مرة أخرى لتأكيد الإلغاء', 'bk.gone': 'أُلغي الحجز'
+      }),
+      en: Object.assign({}, WORDS.en, {
+        'meta.title': 'Define Care | Ladies’ salon and spa in Doha', 'meta.description': 'Makeup, hair, skin, nails and Moroccan bath in Al Sadd, Doha, or at your home. Choose your services, see the price and book.',
+        'nav.looks': 'Looks', 'nav.visit': 'Services and prices', 'nav.find': 'Find us', 'cta.book': 'Book a visit', 'mine.open': 'My bookings',
+        'hero.h': 'Your salon in Al Sadd, or at home', 'hero.p': 'Makeup, hair, skin, nails and Moroccan bath. Come to us in Doha, or have the Define Care team come to your house.', 'hero.go': 'Services and prices',
+        'looks.h': 'One face, four looks', 'looks.p': 'Pick the one closest to your occasion.', 'looks.add': 'Add makeup and hair to your visit', 'looks.in': 'Added to your visit ✓',
+        'visit.h': 'Put your visit together', 'visit.p': 'Start with the place, then choose what you want. The price depends on where we meet you.', 'where.l': 'Where', 'where.salon': 'At the salon', 'where.home': 'At your home',
+        'five.h': 'Five services at home', 'five.p': 'Choose any five from the list for one price. A petal opens with each one.', 'five.bath': 'Add a Moroccan bath', 'five.short': 'Five-service package',
+        'slip.h': 'Your visit', 'slip.none': 'Nothing chosen yet. The total appears here as you pick.', 'slip.total': 'Total', 'slip.book': 'Book this visit', 'slip.hint': 'Prices are the ones the salon published on Instagram. It confirms them when you book.', 'ask.price': 'Price when you book',
+        'film.h': 'Work from the salon', 'film.ig': 'More on Instagram',
+        'i.lily': 'Soft pink makeup on a woman with closed eyes among lilies', 'i.leaves': 'Creative makeup with green leaves on the face and neck', 'i.wine': 'Evening makeup on a woman holding a wine-coloured lily', 'i.bob': 'A styled blonde bob', 'i.gems': 'Makeup decorated with small gems', 'i.nails': 'Leopard-print nails', 'i.bride': 'A bride with rose makeup and a pearl-edged veil',
+        'find.h': 'In Al Sadd, next to the Canadian Complex', 'find.p': 'Define Care is a ladies’ salon and spa in Doha. Call before you visit to check the opening hours.', 'find.map': 'Map', 'find.open': 'Open in Google Maps', 'find.tel': 'Salon phone', 'find.mob': 'Mobile', 'find.mob2': 'Second mobile',
+        'bk.title': 'Book a visit', 'bk.steps': 'Booking steps', 'bk.s1': 'Services', 'bk.s0': 'Place', 'bk.s2': 'Time', 'bk.s3': 'Details', 'bk.q0': 'Where would you like it?', 'bk.q1': 'What would you like done?', 'bk.multi': 'You can pick more than one for the same visit.', 'bk.addr': 'Area, street and house number', 'bk.addrPh': 'For example: Al Sadd, street 12, house 8', 'bk.qday': 'Which day?', 'bk.qtime': 'What time?', 'bk.phone': 'Mobile number', 'bk.note': 'Note for the salon (optional)', 'bk.notePh': 'For example: hair length, or the occasion',
+        'bk.summary': 'Booking summary', 'bk.send': 'Confirm booking', 'bk.demo': 'This is a concept: the booking is saved on your device only and does not reach the salon until the site goes live.', 'bk.sample': 'These times are samples until the site is linked to the salon’s calendar.',
+        'bk.err1': 'Pick at least one service.', 'bk.err5': 'Close this window and finish your five services on the page, or remove the package.', 'bk.err0': 'Choose a place.', 'bk.errA': 'Enter the home address.', 'bk.errDay': 'Choose a day and a time.', 'bk.errTime': 'Choose a time.', 'bk.errName': 'Enter your name.', 'bk.errPhone': 'Enter a valid 8-digit Qatari mobile number.',
+        'bk.doneT': 'Your booking is saved', 'bk.mineT': 'Your Define Care bookings', 'bk.keep': 'Keep it', 'bk.ref': 'Booking number', 'bk.change': 'Change the time', 'bk.cancel': 'Cancel booking', 'bk.sure': 'Tap again to cancel', 'bk.gone': 'Booking cancelled'
+      })
+    };
+    const qar = (n) => (LG() === 'ar' ? count(n, 'ريال واحد', 'ريالان', 'ريالات', 'ريالًا', 'ريال') : 'QAR ' + n.toLocaleString('en-US'));
+    const STILL = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* Prices from the salon's own posts. s / h: price in the salon / at home, null = offered with no published price, 0 = not offered there */
+    const GROUPS = [['make', 'المكياج والتسريحات', 'Makeup and styling'], ['hair', 'صبغ الشعر والعناية به', 'Hair colour and care'], ['nail', 'الأظافر والحناء', 'Nails and henna'], ['body', 'البشرة والجسم', 'Skin and body']];
+    const SV = [
+      ['mh', 'make', 600, 800, 'مكياج مع تسريحة', 'Makeup and hairstyle', 'السعر في المنزل يشمل الانتقال داخل الدوحة', 'The home price includes transport within Doha'], ['mw', 'make', 500, 700, 'مكياج مع تموّجات الشعر (ويفي)', 'Makeup and wavy hair'], ['st', 'make', 250, 0, 'تسريحة', 'Hairstyle'], ['em', 'make', null, 0, 'مكياج سهرة', 'Evening makeup'], ['br', 'make', null, 0, 'مكياج وتسريحة للعروس', 'Bridal makeup and hair'], ['w2', 'make', 0, 500, 'تموّجات الشعر لشخصين', 'Wavy hair for two'], ['w4', 'make', 0, 900, 'تموّجات الشعر لأربعة أشخاص', 'Wavy hair for four'],
+      ['hl', 'hair', 390, 0, 'خصلات (هايلايت)', 'Highlights'], ['fc', 'hair', 250, 0, 'صبغ الشعر كاملًا', 'Full hair colour', 'من 250 إلى 450 ريالًا بحسب الشعر', 'QAR 250 to 450, depending on the hair', 1], ['pr', 'hair', null, 0, 'بروتين الشعر', 'Hair protein'],
+      ['m1', 'nail', 0, 350, 'مانيكير وباديكير لشخص واحد', 'Manicure and pedicure for one', 'مع القهوة والكيك', 'With coffee and cake'], ['m2', 'nail', 0, 600, 'مانيكير وباديكير لشخصين', 'Manicure and pedicure for two', 'مع القهوة والكيك', 'With coffee and cake'], ['m4', 'nail', 0, 999, 'مانيكير وباديكير لأربعة أشخاص', 'Manicure and pedicure for four', 'مع القهوة والكيك', 'With coffee and cake'], ['na', 'nail', null, 0, 'رسم الأظافر', 'Nail art'], ['hn', 'nail', null, null, 'نقش الحناء', 'Henna'],
+      ['hf', 'body', 250, 0, 'هيدرافيشل', 'HydraFacial'], ['bt', 'body', 250, 0, 'حمام مغربي مع تنظيف عميق للبشرة', 'Moroccan bath with a deep facial'], ['dm', 'body', null, 0, 'ديرمابن', 'Dermapen'], ['ls', 'body', null, 0, 'تركيب الرموش', 'Lash extensions'], ['ms', 'body', null, null, 'تدليك (مساج)', 'Massage', 'على يد فريق نسائي', 'By an all-female team']
+    ].map(([id, g, s, h, ar, en, dar, den, f]) => ({ id, g, at: { salon: s, home: h }, f, n: { ar, en }, d: dar ? { ar: dar, en: den } : null }));
+    /* "Five services for 500 at home": the salon's printed list */
+    const FIVE = 500, BATH = 100, LIST = [
+      ['الشعر', 'Hair', ['صبغة الجذور', 'Root colour'], ['تجفيف الشعر القصير', 'Blow-dry, short hair'], ['قص الأطراف مع الغرّة', 'Trim and fringe'], ['قص الأطراف بالماكينة', 'Machine trim'], ['غسيل الشعر مع التجفيف', 'Wash and dry'], ['حمام كريم مع جهاز النانو', 'Cream bath with nano steam'], ['حمام كريم بالألوفيرا أو الثوم الأسود', 'Aloe vera or black garlic cream bath'], ['قناع طبيعي للشعر', 'Natural hair mask'], ['تقشير فروة الرأس بالقهوة', 'Coffee scalp scrub']],
+      ['الأظافر', 'Nails', ['مانيكير', 'Manicure'], ['باديكير', 'Pedicure'], ['تركيب أظافر بلاستيكية', 'Press-on nails'], ['تركيب أظافر مع لون عادي', 'Press-on nails with polish'], ['سنفرة اليدين', 'Hand scrub'], ['سنفرة القدمين', 'Foot scrub'], ['بارافين اليدين', 'Paraffin for hands'], ['بارافين القدمين', 'Paraffin for feet'], ['لون إضافي لليدين والقدمين', 'Extra polish, hands and feet'], ['إزالة الجل', 'Gel removal']],
+      ['الحواجب وإزالة الشعر', 'Brows and hair removal', ['رفع الحواجب', 'Brow lifting'], ['حف الحواجب أو صبغها مع التشقير', 'Brow shaping or tint, with bleaching'], ['حف الحواجب والشارب والذقن', 'Brows, upper lip and chin'], ['حف الوجه كاملًا', 'Full face threading'], ['حف البطن', 'Stomach threading'], ['إزالة شعر الساقين بالحلاوة', 'Sugaring, legs'], ['إزالة شعر البطن بالحلاوة', 'Sugaring, stomach']],
+      ['البشرة', 'Skin', ['تنظيف البشرة', 'Facial'], ['تنظيف الظهر', 'Back cleansing'], ['تدليك الوجه بزيت الأرغان', 'Face massage with argan oil'], ['قناع بحسب نوع البشرة', 'Mask for your skin type'], ['قناع الكولاجين', 'Collagen mask'], ['قناع الفحم', 'Charcoal mask'], ['رموش يومية مع خط العين', 'Everyday lashes with eyeliner'], ['خط العين مع تحديد الحواجب', 'Eyeliner and brow definition']],
+      ['التدليك والحناء', 'Massage and henna', ['تدليك الظهر، 15 دقيقة', 'Back massage, 15 minutes'], ['تدليك الرأس والأكتاف، 15 دقيقة', 'Head and shoulders, 15 minutes'], ['حناء اليدين، ساعة واحدة', 'Henna for hands, one hour'], ['حناء القدمين', 'Henna for feet']]
+    ];
+    const ITEMS = LIST.flatMap((g) => g.slice(2)), itemName = (i) => both(...ITEMS[i]);
+    const sv = (id) => SV.find((s) => s.id === id);
+    /* A visit: where, chosen services, the five home services, and the optional bath */
+    const emptyVisit = () => ({ where: 'salon', ids: [], five: [], bath: false, look: null }), copyVisit = (v) => ({ where: v.where, ids: v.ids.slice(), five: v.five.slice(), bath: v.bath, look: v.look === undefined ? null : v.look });
+    let VISIT = emptyVisit();
+    const share = (v) => { VISIT = v; document.dispatchEvent(new Event('visit')); };
+    const priceOf = (s, w) => (s.at[w] === null ? T('ask.price') : (s.f ? both('من ', 'from ') : '') + qar(s.at[w]));
+    const offered = (w) => SV.filter((s) => s.at[w] !== 0);
+    const fiveCost = (v) => (v.five.length ? FIVE + (v.bath ? BATH : 0) : 0);
+    const sumOf = (v) => v.ids.reduce((t, id) => t + (sv(id).at[v.where] || 0), 0) + fiveCost(v);
+    const totalOf = (v) => { const n = sumOf(v), open = v.ids.some((id) => sv(id).f || sv(id).at[v.where] === null); return n ? (open ? both('من ', 'from ') : '') + qar(n) : T('ask.price'); };
+    const has = (v) => v.ids.length + v.five.length > 0;
+    /* Each place remembers what only it offers, so comparing the two loses nothing */
+    const KEEP = {}, forget = () => { delete KEEP.salon; delete KEEP.home; };
+    const move = (v, w) => { if (w === v.where) return copyVisit(v); KEEP[v.where] = copyVisit(v); const k = KEEP[w] || emptyVisit(), was = v.look === null || v.look === undefined ? null : lookId(v.look, v.where), worn = was && v.ids.includes(was), ids = v.ids.filter((id) => sv(id).at[w] !== 0 && !(worn && id === was)).concat(k.ids.filter((id) => sv(id).at[v.where] === 0)); if (worn && !ids.includes(lookId(v.look, w))) ids.unshift(lookId(v.look, w)); return { where: w, ids, five: w === 'home' ? k.five.slice() : [], bath: w === 'home' && k.bath, look: v.look }; };
+    const LOOKN = [['عروس', 'Bride', 'br'], ['ناعمة', 'Soft', 'mh'], ['جريئة', 'Bold', 'mh'], ['سهرة', 'Evening', 'em']], lookId = (i, w) => (sv(LOOKN[i][2]).at[w] === 0 ? 'mh' : LOOKN[i][2]);
+    const lookOf = (v, id) => (v.look !== null && v.look !== undefined && lookId(v.look, v.where) === id ? both('الإطلالة: ' + LOOKN[v.look][0], 'Look: ' + LOOKN[v.look][1]) : '');
+
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      /* ---------- ONE FACE, FOUR LOOKS ---------- */
+      const LOOKS = [['1', 'عروس', 'Bride', 'ظلال وردية لامعة وخط عين مرسوم، مع طرحة مزيّنة باللؤلؤ.', 'Shimmering pink shadow and drawn liner, under a pearl-edged veil.', 'br'], ['2', 'ناعمة', 'Soft', 'ألوان قريبة من لون البشرة وخصلات منسدلة حول الوجه.', 'Shades close to the skin, with loose strands around the face.', 'mh'], ['3', 'جريئة', 'Bold', 'ظلال داكنة مدخّنة وشفاه بلون طبيعي.', 'Dark smoky shadow with a natural lip.', 'mh'], ['4', 'سهرة', 'Evening', 'ظلال بنية متدرجة وإكسسوار شعر لامع.', 'Blended brown shadow and a sparkling hair piece.', 'mh']]; let look = 0;
+      const UND = '<svg viewBox="0 0 100 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path pathLength="1" vector-effect="none" d="M2 7c18-7 30 5 48 1s30-5 48-1"/></svg>';
+      const lookBtn = () => { const on = VISIT.look === look && VISIT.ids.includes(lookId(look, VISIT.where)); $('lookadd').textContent = T(on ? 'looks.in' : 'looks.add'); };
+      const looks = (x) => {
+        const l = LOOKS[look], box = $('lookpic');
+        if (!$('lookb').children.length || x === undefined) $('lookb').innerHTML = LOOKS.map((k, i) => '<button type="button" data-look="' + i + '" aria-pressed="' + (i === look) + '">' + both(k[1], k[2]) + UND + '</button>').join('');
+        else [...$('lookb').children].forEach((b, i) => b.setAttribute('aria-pressed', i === look));
+        $('looks-t').textContent = both(l[3], l[4]); lookBtn();
+        const last = box.lastElementChild, alt = both('إطلالة ' + l[1] + ' من صالون ديفاين كير', l[2] + ' look by Define Care');
+        if (last && last.dataset.l === l[0]) { last.alt = alt; return; }
+        const im = new Image(600, 535); im.src = 'assets/img/look' + l[0] + '.jpg'; im.alt = alt; im.dataset.l = l[0]; if (last) { im.className = 'in'; im.style.setProperty('--x', x + '%'); } box.append(im); setTimeout(() => { while (im.previousElementSibling) im.previousElementSibling.remove(); }, 950);
+      };
+      $('lookb').addEventListener('click', (e) => { const b = e.target.closest('[data-look]'); if (!b) return; look = +b.dataset.look; const r = b.getBoundingClientRect(), p = $('lookpic').getBoundingClientRect(); looks(Math.max(0, Math.min(100, Math.round((r.left + r.width / 2 - p.left) / p.width * 100)))); });
+      $('lookadd').addEventListener('click', () => { const v = copyVisit(VISIT), id = lookId(look, v.where), had = v.look === null ? null : lookId(v.look, v.where), on = v.look === look && v.ids.includes(id); if (had) v.ids = v.ids.filter((x) => x !== had); v.ids = v.ids.filter((x) => x !== id); if (on) v.look = null; else { v.ids.push(id); v.look = look; } share(v); });
+
+      /* ---------- PUT YOUR VISIT TOGETHER ---------- */
+      const PLACE = { salon: 'M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6', home: 'M3 12l9-8 9 8M6 10v10h12V10M12 17c-4-3-3-6-1-5l1 1 1-1c2-1 3 2-1 5' };
+      const box = $('groups'), slip = $('slip'), open = new Set([0]); let last = [], shown = 0, count0 = 0;
+      const flower = (n, bath) => '<svg class="flower" viewBox="-64 -64 128 128" aria-hidden="true">' + [0, 1, 2, 3, 4].map((i) => '<g transform="rotate(' + i * 72 + ')"><path class="pt' + (i < n ? ' on' : '') + '" d="M0-6C-22-22-19-50 0-62 19-50 22-22 0-6zM0-12V-50"/></g>').join('') + '<circle class="core" r="' + (bath ? 10 : 6) + '"/></svg>';
+      const leftText = (n) => (n === 5 ? both('اكتملت الباقة: ', 'Package complete: ') + qar(fiveCost(VISIT)) : n === 0 ? both('5 خدمات بسعر ', '5 services for ') + qar(FIVE) : both('بقي لكِ ' + count(5 - n, 'خدمة واحدة', 'خدمتان', 'خدمات', 'خدمة', 'خدمة'), (5 - n) + ' more to choose'));
+      const five = () => '<div class="five" id="five"><div class="five-h"><div><h3>' + T('five.h') + '</h3><p>' + T('five.p') + '</p><b class="n" id="fiven" aria-live="polite">' + leftText(VISIT.five.length) + '</b></div>' + flower(VISIT.five.length, VISIT.bath) + '</div>' + (() => { let n = 0; return LIST.map((g, gi) => '<details data-g="' + gi + '"' + (open.has(gi) ? ' open' : '') + '><summary>' + both(g[0], g[1]) + '</summary><div class="chips">' + g.slice(2).map(() => { const i = n++; return '<button type="button" class="chip" data-five="' + i + '" aria-pressed="' + VISIT.five.includes(i) + '"' + (VISIT.five.length > 4 && !VISIT.five.includes(i) ? ' disabled' : '') + '>' + itemName(i) + '</button>'; }).join('') + '</div></details>').join(''); })() + '<button type="button" class="pick" data-bath aria-pressed="' + VISIT.bath + '"' + (VISIT.five.length ? '' : ' disabled') + '><span class="mark" aria-hidden="true"></span><span class="txt"><b>' + T('five.bath') + '</b></span><span class="price">+ ' + qar(BATH) + '</span></button></div>';
+      const lists = () => {
+        let l = 0; const w = VISIT.where; $('where').dataset.at = w;
+        $('where').innerHTML = ['salon', 'home'].map((k) => '<button type="button" data-where="' + k + '" aria-pressed="' + (k === w) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="' + PLACE[k] + '"/></svg>' + T('where.' + k) + '</button>').join('');
+        box.innerHTML = (w === 'home' ? five() : '') + GROUPS.map((g) => { const r = offered(w).filter((s) => s.g === g[0]); return r.length ? '<div class="group"><h3>' + both(g[1], g[2]) + '</h3>' + r.map((s) => '<button type="button" class="pick" data-s="' + s.id + '" style="--l:' + Math.min(l++, 9) * 40 + 'ms" aria-pressed="' + VISIT.ids.includes(s.id) + '"><span class="mark" aria-hidden="true"></span><span class="txt"><b>' + s.n[LG()] + '</b>' + (s.d && (s.id !== 'mh' || w === 'home') ? '<small>' + s.d[LG()] + '</small>' : '') + '</span><span class="price"><i>' + priceOf(s, w) + '</i></span></button>').join('') + '</div>' : ''; }).join('');
+        box.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => { open[d.open ? 'add' : 'delete'](+d.dataset.g); }));
+      };
+      /* Update in place, so petals and ticks move instead of being redrawn */
+      const sync = () => {
+        box.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', VISIT.ids.includes(b.dataset.s)));
+        if ($('five')) { const n = VISIT.five.length; box.querySelectorAll('[data-five]').forEach((b) => { const on = VISIT.five.includes(+b.dataset.five); b.setAttribute('aria-pressed', on); b.disabled = n > 4 && !on; }); box.querySelectorAll('.pt').forEach((p, i) => p.classList.toggle('on', i < n)); box.querySelector('.core').setAttribute('r', VISIT.bath ? 10 : 6); $('fiven').textContent = leftText(n); const b = box.querySelector('[data-bath]'); b.disabled = !n; b.setAttribute('aria-pressed', VISIT.bath); }
+      };
+      const rows = () => VISIT.ids.map((id) => [id, sv(id).n[LG()], lookOf(VISIT, id), priceOf(sv(id), VISIT.where)]).concat(VISIT.five.length ? [['five', T('five.short') + (VISIT.bath ? both(' مع الحمام المغربي', ' with Moroccan bath') : ''), VISIT.five.map(itemName).join(both('، ', ', ')), qar(fiveCost(VISIT))]] : []);
+      const ticket = () => {
+        const r = rows(), to = sumOf(VISIT), from = shown;
+        slip.innerHTML = '<div class="slip-in"><h3>' + T('slip.h') + '</h3>' + (r.length ? '<ul>' + r.map((x) => '<li' + (last.includes(x[0]) ? '' : ' class="new"') + '><span>' + x[1] + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</span><span>' + x[3] + '</span></li>').join('') + '</ul><p class="sum"><span>' + T('slip.total') + '</span><b id="tot">' + totalOf(VISIT) + '</b></p><button type="button" class="btn" data-book>' + T('slip.book') + '</button>' : '<p class="lead">' + T('slip.none') + '</p>') + '<p class="hint">' + T('slip.hint') + '</p></div>';
+        last = r.map((x) => x[0]); shown = to; const t = $('tot'); cancelAnimationFrame(count0);
+        if (t && to && from !== to && !STILL()) { const full = t.textContent, t0 = performance.now(), run = (now) => { const p = Math.min(1, (now - t0) / 480), v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); t.textContent = p < 1 ? full.replace(to.toLocaleString('en-US'), v.toLocaleString('en-US')) : full; if (p < 1) count0 = requestAnimationFrame(run); }; count0 = requestAnimationFrame(run); setTimeout(() => { if (t.isConnected) t.textContent = full; }, 620); }
+        $('barbtn').textContent = has(VISIT) ? T('slip.book') + ' · ' + totalOf(VISIT) : T('cta.book');
+      };
+      let place = null;
+      const draw = () => { if (place !== VISIT.where) { const first = place === null; place = VISIT.where; const f = document.activeElement && document.activeElement.dataset.where; lists(); if (f) $('where').querySelector('[data-where="' + f + '"]').focus({ preventScroll: true }); if (!first) { box.classList.remove('flip'); void box.offsetWidth; box.classList.add('flip'); setTimeout(() => box.classList.remove('flip'), 1100); } } else sync(); ticket(); lookBtn(); };
+      $('where').addEventListener('click', (e) => { const b = e.target.closest('[data-where]'); if (b && b.dataset.where !== VISIT.where) share(move(VISIT, b.dataset.where)); });
+      box.addEventListener('click', (e) => {
+        const s = e.target.closest('[data-s]'), f = e.target.closest('[data-five]'), v = copyVisit(VISIT);
+        if (s) { const id = s.dataset.s; v.ids = v.ids.includes(id) ? v.ids.filter((x) => x !== id) : v.ids.concat(id); } else if (f) { const i = +f.dataset.five; v.five = v.five.includes(i) ? v.five.filter((x) => x !== i) : v.five.concat(i).slice(0, 5); if (!v.five.length) v.bath = false; } else if (e.target.closest('[data-bath]')) v.bath = !v.bath; else return; share(v);
+      });
+      document.addEventListener('visit', draw); document.addEventListener('langchange', () => { place = null; looks(); draw(); });
+    })();
+
+    const fiveLine = (k) => (k.five.length ? '<span class="bk-line">' + T('five.short') + (k.bath ? both(' مع الحمام المغربي', ' with Moroccan bath') : '') + ' <small>' + qar(fiveCost(k)) + '</small><br><small>' + k.five.map(itemName).join(both('، ', ', ')) + '</small></span>' : '');
+    const BK = {
+      key: 'define-care-booking', prefix: 'DC', name: 'Define Care Beauty & Spa', utc: 3, reach: 60,
+      phone: { re: /^[3567]\d{7}$/, norm: (d) => d.replace(/^(00)?974(?=\d{8}$)/, ''), hint: '5xxxxxxx', test: '55001234' },
+      blank: () => Object.assign(emptyVisit(), { addr: '' }), enter: (S) => { Object.assign(S, copyVisit(VISIT)); }, saved: () => { forget(); share(emptyVisit()); },
+      open: () => true, slots: () => [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], minutes: () => 60, title: (k) => k.ids.map((id) => sv(id).n[LG()]).concat(k.five.length ? T('five.short') : []).join(both('، ', ', ')), place: (k) => (k.where === 'home' ? k.addr : T('find.h')),
+      steps: [
+        { id: 'place', key: 'bk.s0', ok: (S) => S.where === 'salon' || S.addr.trim().length > 4, err: () => 'bk.errA',
+          html: (S, H) => '<fieldset aria-labelledby="bk-q">' + H.q('bk.q0') + '<div class="opts">' + ['salon', 'home'].map((w) => H.opt('bk-where', w, S.where === w, T('where.' + w))).join('') + '</div></fieldset>' + (S.where === 'home' ? '<div class="bk-field"><label for="bk-addr">' + T('bk.addr') + '</label><input id="bk-addr" name="bk-addr" autocomplete="street-address" aria-describedby="bk-err" placeholder="' + esc(T('bk.addrPh')) + '" value="' + esc(S.addr) + '"><p class="hint">' + both('خارج الدوحة، يؤكد الصالون رسوم الانتقال.', 'Outside Doha, the salon confirms the transport fee.') + '</p></div>' : ''),
+          change: (t, S) => { if (t.name === 'bk-addr') { S.addr = t.value; return false; } Object.assign(S, move(S, t.value)); share(copyVisit(S)); return true; },
+          sum: (k) => T('where.' + k.where) + (k.where === 'home' ? '<span class="bk-line"><small>' + esc(k.addr) + '</small></span>' : '') },
+        { id: 'services', key: 'bk.s1', ok: (S) => has(S) && (S.five.length === 0 || S.five.length === 5), err: (S) => (S.five.length % 5 ? 'bk.err5' : 'bk.err1'),
+          html: (S, H) => '<fieldset aria-labelledby="bk-q">' + H.q('bk.q1') + '<p class="hint">' + T('bk.multi') + '</p>' + (S.five.length ? '<div class="bk-group"><div class="opts">' + H.opt('bk-five', 'five', true, T('five.short') + (S.five.length < 5 ? ' (' + S.five.length + '/5)' : '') + ' <small>' + qar(fiveCost(S)) + '</small>', '', 'checkbox') + '</div></div>' : '') + GROUPS.map((g) => { const r = offered(S.where).filter((s) => s.g === g[0]); return r.length ? '<div class="bk-group"><p class="bk-gh">' + both(g[1], g[2]) + '</p><div class="opts">' + r.map((s) => H.opt('bk-svc', s.id, S.ids.includes(s.id), s.n[LG()] + ' <small>' + priceOf(s, S.where) + '</small>', '', 'checkbox')).join('') + '</div></div>' : ''; }).join('') + '</fieldset>',
+          change: (t, S, box) => { const five = t.name === 'bk-five'; if (five) { S.five = []; S.bath = false; } S.ids = [...box.querySelectorAll('input[name="bk-svc"]:checked')].map((i) => i.value); share(copyVisit(S)); return five; },
+          sum: (k) => k.ids.map((id) => '<span class="bk-line">' + sv(id).n[LG()] + ' <small>' + priceOf(sv(id), k.where) + (lookOf(k, id) ? '<br>' + lookOf(k, id) : '') + '</small></span>').join('') + fiveLine(k) + '<span class="bk-line bk-total">' + T('slip.total') + ': ' + totalOf(k) + '</span>' },
+        { id: 'time', key: 'bk.s2' }, { id: 'you', key: 'bk.s3' }
+      ]
+    };
+
+    /* ---------- BOOKING: finishes here, on the site. At launch, store() posts to the business's own calendar. ---------- */
+    (function () {
+      const box = document.getElementById('booking'), $ = (s) => box.querySelector(s), STEPS = BK.steps, LAST = STEPS.length, AT = STEPS.findIndex((s) => s.id === 'time') + 1;
+      const panel = $('.bk-panel'), body = $('.bk-body'), nav = $('.bk-steps'), err = $('.bk-err'), back = $('[data-bk-back]'), next = $('[data-bk-next]'), final = $('[data-bk-final]'), done = $('[data-bk-done]');
+      nav.style.gridTemplateColumns = 'repeat(' + LAST + ', 1fr)';
+      const pad = (v) => String(v).padStart(2, '0');
+      const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const fmt = (d, o) => new Intl.DateTimeFormat(LG() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', o).format(d);
+      const blank = () => Object.assign({ day: null, time: null, name: '', phone: '', note: '', ref: null }, BK.blank());
+      let S = blank(), step = 1, view = 'flow', opener = null, sure = null, month = null, mem = [], calUrls = [];
+      /* Upcoming bookings on this device, soonest first */
+      const load = () => { let l = mem; try { l = JSON.parse(localStorage.getItem(BK.key)) || []; } catch (e) {} const t = iso(new Date()); return [].concat(l).filter((b) => b && b.day >= t).sort((a, b) => (a.day + pad(a.time)).localeCompare(b.day + pad(b.time))); };
+      const store = (l) => { mem = l; try { l.length ? localStorage.setItem(BK.key, JSON.stringify(l)) : localStorage.removeItem(BK.key); } catch (e) {} mine(); };
+      const mine = () => document.querySelectorAll('[data-mybk]').forEach((b) => { b.hidden = !load().length; });
+
+      const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+      const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const slots = (day) => { const n = new Date(), all = BK.slots(S, fromIso(day)); return iso(n) === day ? all.filter((h) => h >= n.getHours() + 2) : all; };
+      const open = (d) => d >= plus(today(), BK.lead || 0) && d <= plus(today(), BK.reach || 60) && BK.open(d, S) && slots(iso(d)).length > 0;
+      const firstDay = () => { for (let i = BK.lead || 0; i <= (BK.reach || 60); i++) if (open(plus(today(), i))) return plus(today(), i); return today(); };
+      const days = () => { const out = []; for (let i = 0; out.length < 14 && i < 40; i++) { const d = plus(today(), i); if (open(d)) out.push(d); } return out; };
+      const timeText = (v) => (((+v + 11) % 12) + 1) + ':00 ' + (LG() === 'ar' ? (+v < 12 ? 'ص' : 'م') : (+v < 12 ? 'am' : 'pm'));
+      const whenText = (k) => fmt(fromIso(k.day), { weekday: 'long', day: 'numeric', month: 'long' }) + (LG() === 'ar' ? '، ' : ', ') + timeText(k.time);
+      const digits = (s) => BK.phone.norm(s.replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632).replace(/[^\d]/g, ''));
+      const phoneOk = () => BK.phone.re.test(digits(S.phone));
+      const okTime = () => !!S.day && !!S.time && open(fromIso(S.day)) && slots(S.day).includes(+S.time);
+      const ok = (n) => { const st = STEPS[n - 1]; return st.id === 'time' ? okTime() : st.id === 'you' ? S.name.trim().length > 1 && phoneOk() : st.ok(S); };
+      const reach = (n) => { for (let i = 1; i < n; i++) if (!ok(i)) return false; return true; };
+      const firstOpen = () => { for (let i = 1; i < LAST; i++) if (!ok(i)) return i; return LAST; };
+
+      const opt = (name, value, on, inner, cls, type, off) => '<label class="opt ' + (cls || '') + '"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '><span>' + inner + '</span></label>';
+      const q = (k, id) => '<p class="bk-q" id="' + (id || 'bk-q') + '" tabindex="-1">' + T(k) + '</p>';
+      const H = { opt, q, fmt };
+      const sum = (edit, k = S) => '<div class="bk-sum"><dl>' + STEPS.map((st, i) => [i + 1, T(st.key), st.id === 'time' ? whenText(k) : st.id === 'you' ? esc(k.name.trim()) + ' · <bdi dir="ltr">' + digits(k.phone) + '</bdi>' : st.sum(k)]).filter((r) => !edit || r[0] !== LAST).map(([n, t, v]) =>
+        '<div><dt>' + t + '</dt><dd>' + v + '</dd>' + (edit ? '<button type="button" class="bk-edit" data-bk-go="' + n + '" aria-label="' + esc(T('bk.edit') + ': ' + t) + '">' + T('bk.edit') + '</button>' : '') + '</div>').join('') + '</dl></div>';
+      const field = (id, k, input) => '<div class="bk-field"><label for="' + id + '">' + T(k) + '</label>' + input + '</div>';
+
+      const utc = (day, h) => { const [y, m, d] = day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, h - BK.utc)); };
+      const stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, '');
+      function ics(k) {
+        const safe = (s) => s.replace(/([,;])/g, '\\$1');
+        const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + BK.name + '//Booking//EN', 'BEGIN:VEVENT', 'UID:' + k.ref + '@' + BK.key, 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(utc(k.day, +k.time)), 'DURATION:PT' + BK.minutes(k) + 'M', 'SUMMARY:' + safe(BK.name + ': ' + BK.title(k)), 'LOCATION:' + safe(BK.place(k)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const u = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); calUrls.push(u); return u;
+      }
+      const card = (k) => '<div class="bk-card"><p>' + T('bk.ref') + ': <bdi class="bk-ref" dir="ltr">' + k.ref + '</bdi></p>' + sum(false, k) + '<div class="bk-acts">' + (sure === k.ref
+        ? '<button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.sure') + '</button><button type="button" class="link" data-bk-keep>' + T('bk.keep') + '</button>'
+        : '<a class="link" download="' + BK.key + '.ics" href="' + ics(k) + '">' + T('bk.cal') + '</a><button type="button" class="link" data-bk-change="' + k.ref + '">' + T('bk.change') + '</button><button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.cancel') + '</button>') + '</div></div>';
+      const strip = () => { const t0 = iso(new Date()), t1 = iso(plus(today(), 1)); return '<div class="days">' + days().map((d) => { const v = iso(d); return opt('bk-day', v, S.day === v, '<small>' + (v === t0 ? T('bk.today') : v === t1 ? T('bk.tomorrow') : fmt(d, { weekday: LG() === 'ar' ? 'long' : 'short' })) + '</small><b>' + d.getDate() + '</b><small>' + fmt(d, { month: 'short' }) + '</small>', 'day'); }).join('') + '</div>'; };
+      const grid = () => {
+        const base = today(), m = month || (S.day ? fromIso(S.day) : firstDay()), first = new Date(m.getFullYear(), m.getMonth(), 1), last = new Date(m.getFullYear(), m.getMonth() + 1, 0), end = plus(base, BK.reach);
+        const wk = [0, 1, 2, 3, 4, 5, 6].map((i) => '<small>' + fmt(new Date(2026, 1, 1 + i), { weekday: LG() === 'ar' ? 'long' : 'short' }) + '</small>').join('');
+        let cells = '<i></i>'.repeat(first.getDay()); for (let i = 1; i <= last.getDate(); i++) { const d = new Date(m.getFullYear(), m.getMonth(), i), v = iso(d); cells += opt('bk-day', v, S.day === v, '<b>' + i + '</b>', 'cell', 'radio', !open(d)); }
+        const arrow = (dir, off) => '<button type="button" class="bk-x" data-bk-month="' + dir + '"' + (off ? ' disabled' : '') + ' aria-label="' + T(dir < 0 ? 'bk.prevM' : 'bk.nextM') + '"><svg class="icon-forward" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg></button>';
+        return '<div class="cal"><div class="cal-top">' + arrow(-1, first <= base) + '<b>' + fmt(first, { month: 'long', year: 'numeric' }) + '</b>' + arrow(1, last >= end) + '</div><div class="cal-wk" aria-hidden="true">' + wk + '</div><div class="cal-grid">' + cells + '</div></div>';
+      };
+      function html() {
+        const st = STEPS[step - 1];
+        if (view === 'gone') return '<div class="bk-done">' + q('bk.gone') + '</div>';
+        if (view !== 'flow') return '<div class="bk-done">' + q(view === 'done' ? 'bk.doneT' : 'bk.mineT') + (view === 'done' ? [S] : load()).map(card).join('') + '<p class="hint bk-demo">' + T('bk.demo') + '</p></div>';
+        if (st.id === 'time') return '<fieldset aria-labelledby="bk-q">' + q('bk.qday') + (BK.calendar ? grid() : strip()) + '</fieldset><div id="bk-times"></div><p class="hint">' + (BK.timeNote ? BK.timeNote(S) : '') + T('bk.sample') + '</p>';
+        if (st.id !== 'you') return st.html(S, H);
+        return '<div class="bk-field"><label class="bk-q" id="bk-q" for="bk-name" tabindex="-1">' + T('bk.qname') + '</label><input id="bk-name" name="name" autocomplete="name" aria-describedby="bk-err" value="' + esc(S.name) + '"></div>' +
+          field('bk-phone', 'bk.phone', '<input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="bk-err" placeholder="' + BK.phone.hint + '" value="' + esc(S.phone) + '">') +
+          field('bk-note', 'bk.note', '<textarea id="bk-note" name="note" rows="2" placeholder="' + esc(T('bk.notePh')) + '">' + esc(S.note) + '</textarea>') +
+          '<p class="bk-gh">' + T('bk.summary') + '</p>' + sum(true) + '<p class="hint bk-demo">' + T('bk.demo') + '</p>';
+      }
+      function times() { const h = $('#bk-times'); if (h) h.innerHTML = !S.day ? '' : '<fieldset aria-labelledby="bk-qt">' + q('bk.qtime', 'bk-qt') + '<div class="opts">' + slots(S.day).map((x) => opt('bk-time', String(x), S.time === String(x), timeText(x))).join('') + '</div></fieldset>'; }
+      function steps() { nav.hidden = view !== 'flow'; nav.innerHTML = STEPS.map((st, i) => { const n = i + 1; return '<li><button type="button" class="bk-step' + (n !== step && ok(n) && reach(n) ? ' is-done' : '') + '" data-bk-go="' + n + '"' + (n === step ? ' aria-current="step"' : '') + (reach(n) ? '' : ' disabled') + '>' + T(st.key) + '</button></li>'; }).join(''); }
+      function render() {
+        calUrls.splice(0).forEach((u) => URL.revokeObjectURL(u)); steps(); body.innerHTML = html(); times();
+        const flow = view === 'flow'; back.hidden = !flow || step === 1; next.hidden = !flow || step === LAST; final.hidden = !flow || step !== LAST; done.hidden = flow;
+      }
+      const focusQ = () => { body.scrollTop = 0; $('#bk-q')?.focus({ preventScroll: true }); };
+      const go = (n) => { if (n < 1 || n > LAST || !reach(n)) return; if (S.day && !okTime() && n >= AT) { S.time = null; if (!open(fromIso(S.day))) S.day = null; if (n > AT) n = AT; } step = n; err.textContent = ''; render(); focusQ(); };
+      function show(from) { opener = from; err.textContent = ''; sure = null; box.hidden = false; document.body.style.overflow = 'hidden'; render(); focusQ(); }
+      function close() { box.hidden = true; document.body.style.overflow = ''; if (opener && opener.offsetParent !== null) opener.focus({ preventScroll: true }); else [...document.querySelectorAll('[data-menu-open], .tools [data-book]')].find((x) => x.offsetParent !== null)?.focus({ preventScroll: true }); }
+      const fresh = () => { const old = S; S = blank(); S.name = old.name; S.phone = old.phone; };
+
+      document.addEventListener('click', (e) => {
+        const m = e.target.closest('[data-mybk]');
+        if (m) { view = 'mine'; show(m); return; }
+        const b = e.target.closest('[data-book]');
+        if (!b || box.contains(b)) return;
+        if (view !== 'flow' || S.ref) fresh();
+        view = 'flow'; BK.enter(S, b); step = firstOpen(); show(b);
+      });
+      box.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.name === 'bk-day') { S.day = t.value; if (S.time && !slots(S.day).includes(+S.time)) S.time = null; times(); $('#bk-times').scrollIntoView({ block: 'nearest' }); }
+        else if (t.name === 'bk-time') S.time = t.value;
+        else if (STEPS[step - 1].change && STEPS[step - 1].change(t, S, box)) { const top = body.scrollTop, id = t.name + t.value; render(); body.scrollTop = top; [...box.querySelectorAll('input, select')].find((x) => x.name + x.value === id)?.focus({ preventScroll: true }); }
+        err.textContent = ''; steps();
+      });
+      box.addEventListener('input', (e) => { const k = { 'bk-name': 'name', 'bk-phone': 'phone', 'bk-note': 'note' }[e.target.id]; if (k) { S[k] = e.target.value; err.textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+      const why = (n) => { const st = STEPS[n - 1]; return T(st.id === 'time' ? (S.day ? 'bk.errTime' : 'bk.errDay') : st.err(S)); };
+      box.addEventListener('click', (e) => {
+        const at = (s) => e.target.closest(s), g = at('[data-bk-go]');
+        if (g) { if (!g.disabled) go(+g.dataset.bkGo); return; }
+        if (at('[data-bk-close]')) return close();
+        if (at('[data-bk-back]')) return go(step - 1);
+        const mo = at('[data-bk-month]');
+        if (mo) { const m = month || (S.day ? fromIso(S.day) : firstDay()); month = new Date(m.getFullYear(), m.getMonth() + +mo.dataset.bkMonth, 1); render(); $('[data-bk-month="' + mo.dataset.bkMonth + '"]').focus(); return; }
+        const ch = at('[data-bk-change]'), cx = at('[data-bk-cancel]');
+        if (ch) { S = Object.assign(blank(), load().find((x) => x.ref === ch.dataset.bkChange) || S); if (!okTime()) S.day = S.time = null; view = 'flow'; return go(AT); }
+        if (at('[data-bk-keep]')) { sure = null; err.textContent = ''; return render(); }
+        if (cx) {
+          const ref = cx.dataset.bkCancel;
+          if (sure !== ref) { sure = ref; render(); $('[data-bk-cancel="' + ref + '"]').focus(); return; }
+          store(load().filter((x) => x.ref !== ref)); fresh(); sure = null; err.textContent = ''; view = view === 'mine' && load().length ? 'mine' : 'gone'; render(); focusQ(); return;
+        }
+        if (at('[data-bk-next]')) { if (!ok(step)) { err.textContent = why(step); return; } return go(step + 1); }
+        if (at('[data-bk-final]')) {
+          if (!reach(LAST)) { const n = firstOpen(); go(n); err.textContent = why(n); return; }
+          if (!ok(LAST)) { const noName = S.name.trim().length < 2; err.textContent = T(noName ? 'bk.errName' : 'bk.errPhone'); const bad = $(noName ? '#bk-name' : '#bk-phone'); bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+          S.ref = S.ref || BK.prefix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '7');
+          const old = load().some((x) => x.ref === S.ref); store(load().filter((x) => x.ref !== S.ref).concat(Object.assign({}, S))); if (!old) BK.saved(); view = 'done'; sure = null; render(); focusQ();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (box.hidden) return;
+        if (e.key === 'Escape') return close();
+        if (e.key !== 'Tab') return;
+        const f = [...panel.querySelectorAll('button, a[href], input, textarea, select')].filter((x) => !x.disabled && x.offsetParent !== null), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+      document.addEventListener('langchange', () => { if (!box.hidden) render(); });
+      mine();
+    })();
+
+    /* ---------- MENU AND PHONE BAR ---------- */
+    (function () {
+      const menu = document.getElementById('menu'), open = document.querySelector('[data-menu-open]');
+      const set = (on) => { menu.hidden = !on; open.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) menu.querySelector('[data-menu-close]').focus(); };
+      open.addEventListener('click', () => set(true));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a, [data-menu-close], [data-book]')) { set(false); if (e.target.closest('[data-menu-close]')) open.focus(); } }, true);
+      document.addEventListener('keydown', (e) => {
+        if (menu.hidden) return;
+        if (e.key === 'Escape') { set(false); open.focus(); }
+        if (e.key === 'Tab') { const f = [...menu.querySelectorAll('button, a')], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+      const bar = document.querySelector('[data-phonebar]'), cta = document.querySelector('.hero .cta');
+      const sync = () => { const on = cta.getBoundingClientRect().bottom < 60; bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on && innerWidth < 900); };
+      addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    })();
+
+    /* ---------- ENGINE (keep) ---------- */
+    (function () {
+      const root = document.documentElement;
+      const LANGS = Object.keys(I18N);
+      const DEFAULT = root.dataset.defaultLang || LANGS[0];
+      const RTL = ['ar', 'fa', 'he', 'ur'];
+      const missing = new Set();
+
+      // Fail loudly during the build if a key exists in one language but not the other.
+      LANGS.forEach((a) => LANGS.forEach((b) => Object.keys(I18N[a]).forEach((k) => { if (!(k in I18N[b])) missing.add(b + ':' + k); })));
+      if (missing.size) console.error('[i18n] keys missing in one language:', [...missing]);
+
+      const t = (lang, key) => {
+        const v = I18N[lang] && I18N[lang][key];
+        if (v == null) { console.error('[i18n] missing', lang, key); return null; }
+        return v;
+      };
+      const pick = () => {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (LANGS.includes(q)) return q;
+        try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+        return DEFAULT;
+      };
+      const apply = (lang) => {
+        root.lang = lang;
+        root.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(lang, el.dataset.i18n); if (v != null) el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = t(lang, el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+          el.dataset.i18nAttr.split(';').forEach((pair) => {
+            const [attr, key] = pair.split(':').map((s) => s && s.trim());
+            if (!attr || !key) return;
+            const v = t(lang, key);
+            if (v != null) el.setAttribute(attr, v);
+          });
+        });
+        // WhatsApp links carry a prefilled message in the visitor's language: <a data-wa="wa.key">
+        document.querySelectorAll('[data-wa]').forEach((a) => {
+          const msg = t(lang, a.dataset.wa);
+          a.href = 'https://wa.me/' + WHATSAPP + (msg ? '?text=' + encodeURIComponent(msg) : '');
+        });
+        // The switch always shows the OTHER language, written in that language.
+        const other = LANGS.find((l) => l !== lang) || lang;
+        document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
+          b.textContent = other === 'ar' ? 'عربي' : 'English';
+          b.lang = other;
+          b.setAttribute('aria-label', other === 'ar' ? 'التحويل إلى العربية' : 'Switch to English');
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        try { const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lang-toggle]');
+        if (b) apply(b.lang || (root.lang === 'ar' ? 'en' : 'ar'));
+      });
+      apply(pick());
+
+      /* In-page links scroll by script, so they work everywhere: on the live site, in file and data: previews and in embedded views.
+         Our own short glide (at most 0.7 s) instead of the browser's smooth scroll, which can wait or take 2 s on long pages.
+         It re-measures the target every frame (images loading above it cannot make it miss), stops if the visitor scrolls,
+         and a timer guarantees the landing even where animation frames are paused. Links in the phone menu jump at once. */
+      let glideFrame = 0, glideTimer = 0;
+      const glideTo = (getY, instant) => {
+        cancelAnimationFrame(glideFrame); clearTimeout(glideTimer);
+        const start = scrollY, dist = Math.abs(getY() - start);
+        if (instant || dist < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, getY()); return; }
+        const dur = Math.min(700, 280 + dist * 0.06), t0 = performance.now();
+        const stop = () => { cancelAnimationFrame(glideFrame); clearTimeout(glideTimer); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+        addEventListener('wheel', stop, { passive: true });
+        addEventListener('touchstart', stop, { passive: true });
+        const frame = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo(0, start + (getY() - start) * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) glideFrame = requestAnimationFrame(frame); else stop();
+        };
+        glideFrame = requestAnimationFrame(frame);
+        glideTimer = setTimeout(() => { stop(); scrollTo(0, getY()); }, dur + 150);
+      };
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        const head = document.querySelector('.site-header, header');
+        const targetY = () => {
+          const offset = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height + 12 : 12;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          return Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - offset));
+        };
+        glideTo(targetY, !!a.closest('#menu, [data-menu], [role="dialog"]'));
+        try { history.pushState(null, '', '#' + id); } catch (err) {}
+        if (!target.matches('a, button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+
+      document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+      const note = document.querySelector('[data-concept-banner]');
+      try { if (note && sessionStorage.getItem('conceptDismissed')) note.hidden = true; } catch (e) {}
+      document.querySelector('[data-concept-dismiss]')?.addEventListener('click', () => {
+        note.hidden = true;
+        try { sessionStorage.setItem('conceptDismissed', '1'); } catch (e) {}
+      });
+
+      // Safe reveal: IntersectionObserver, plus a scroll check so nothing stays hidden after fast scrolls,
+      // anchor jumps, or elements added later by script (the sweep re-queries every time).
+      const show = (el) => el.classList.add('is-in');
+      const pending = () => document.querySelectorAll('.reveal:not(.is-in)');
+      if (!('IntersectionObserver' in window)) { pending().forEach(show); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }),
+        { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      pending().forEach((el) => io.observe(el));
+      let ticking = false;
+      const sweep = () => { ticking = false; pending().forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+      addEventListener('hashchange', sweep);
+      addEventListener('load', sweep);
+    })();
+  </script>
+</body>
+</html>
